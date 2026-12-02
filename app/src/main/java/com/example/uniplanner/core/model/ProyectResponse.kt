@@ -29,6 +29,6 @@ data class TareaModel(
     @SerializedName("titulo") val titulo: String = "",
     @SerializedName("materia") val materia: String = "",
     @SerializedName("fecha_entrega") val fechaEntrega: String = "",
-    @SerializedName("descripcion") val descripcion: String = "",
+    @SerializedName("descripcion") var descripcion: String = "",
     @SerializedName("prioridad") val priority: String = "Normal"
 ) : Serializable

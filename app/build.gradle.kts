@@ -64,4 +64,6 @@ dependencies {
     implementation(libs.firebase.auth)
     implementation(libs.coroutines.core)
     implementation(libs.coroutines.android)
+
+    implementation ("androidx.work:work-runtime-ktx:2.11.2")
 }

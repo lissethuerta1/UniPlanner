@@ -22,8 +22,10 @@
         <action
             android:id="@+id/action_tareasFragment_to_registroTareaFragment"
             app:destination="@id/registroTareaFragment" />
+        <action
+            android:id="@+id/action_tareasFragment_to_plantillaEditorFragment"
+            app:destination="@id/plantillaEditorFragment" />
     </fragment>
-
 
     <fragment
         android:id="@+id/horarioFragment"
@@ -70,5 +72,17 @@
         android:name="com.example.uniplanner.home.materias.DetallesMateriaFragment"
         android:label="Detalles de la Materia"
         tools:layout="@layout/fragment_detalles_materia" />
+
+    <fragment
+        android:id="@+id/finanzasFragment"
+        android:name="com.example.uniplanner.finanzas.FinanzasFragment"
+        android:label="Finanzas"
+        tools:layout="@layout/fragment_finanzas" />
+
+    <fragment
+        android:id="@+id/plantillaEditorFragment"
+        android:name="com.example.uniplanner.home.tareas.PlantillaEditorFragment"
+        android:label="Cuaderno con Plantilla"
+        tools:layout="@layout/fragment_plantilla_editor" />
 
 </navigation>

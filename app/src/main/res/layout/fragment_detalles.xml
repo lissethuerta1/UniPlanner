@@ -14,21 +14,35 @@
         android:orientation="vertical"
         android:padding="24dp">
 
-        <!-- 1. TARJETA ENCABEZADO PRINCIPAL (Con un fondo de color sólido acentuado) -->
+        <!-- 1. TARJETA ENCABEZADO PRINCIPAL (Conservada) -->
         <com.google.android.material.card.MaterialCardView
+            android:id="@+id/cardDetailHeader"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginBottom="20dp"
             app:cardBackgroundColor="#8BBBE2"
             app:cardCornerRadius="24dp"
             app:cardElevation="4dp"
-            app:strokeWidth="0dp"> <!-- Color púrpura vibrante como fondo principal -->
+            app:strokeWidth="0dp">
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
                 android:padding="24dp">
+
+                <TextView
+                    android:id="@+id/tvBadgePlantilla"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="#33FFFFFF"
+                    android:paddingHorizontal="10dp"
+                    android:paddingVertical="3dp"
+                    android:text="ACTIVIDAD ESCOLAR"
+                    android:textColor="#FFFFFF"
+                    android:textSize="11sp"
+                    android:textStyle="bold"
+                    android:layout_marginBottom="8dp" />
 
                 <TextView
                     android:id="@+id/tvDetailTitulo"
@@ -52,7 +66,7 @@
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
-        <!-- 2. SECCIÓN DE METADATOS EN DOS COLUMNAS COLORIDAS -->
+        <!-- 2. SECCIÓN DE METADATOS EN DOS COLUMNAS COLORIDAS (Conservada) -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -60,7 +74,6 @@
             android:baselineAligned="false"
             android:orientation="horizontal">
 
-            <!-- Tarjeta Fecha (Toque Azul/Cian) -->
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
@@ -69,7 +82,7 @@
                 app:cardBackgroundColor="#E3F2FD"
                 app:cardCornerRadius="20dp"
                 app:cardElevation="2dp"
-                app:strokeWidth="0dp"> <!-- Fondo azul pastel muy claro -->
+                app:strokeWidth="0dp">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -97,7 +110,6 @@
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
-            <!-- Tarjeta Prioridad (Toque Coral/Rojo energético) -->
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
@@ -106,7 +118,7 @@
                 app:cardBackgroundColor="#FFEBEE"
                 app:cardCornerRadius="20dp"
                 app:cardElevation="2dp"
-                app:strokeWidth="0dp"> <!-- Fondo rojo/coral pastel muy claro -->
+                app:strokeWidth="0dp">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -136,7 +148,7 @@
 
         </LinearLayout>
 
-        <!-- 3. BLOQUE DE LA DESCRIPCIÓN (Limpio, con contraste para lectura cómoda) -->
+        <!-- 3. LIENZO VISUAL INTELIGENTE (Se adapta según la plantilla elegida) -->
         <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -152,6 +164,7 @@
                 android:padding="22dp">
 
                 <TextView
+                    android:id="@+id/tvTituloSeccionDetalle"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:letterSpacing="0.05"
@@ -160,14 +173,15 @@
                     android:textSize="13sp"
                     android:textStyle="bold" />
 
-                <!-- Separador colorido dinámico -->
                 <View
+                    android:id="@+id/dividerDetalle"
                     android:layout_width="60dp"
                     android:layout_height="4dp"
                     android:layout_marginTop="8dp"
                     android:layout_marginBottom="16dp"
                     android:background="#6200EE" />
 
+                <!-- A) VISTA ESTÁNDAR (Tareas normales) -->
                 <TextView
                     android:id="@+id/tvDetailDescripcion"
                     android:layout_width="match_parent"
@@ -175,7 +189,205 @@
                     android:lineSpacingMultiplier="1.3"
                     android:textColor="#212529"
                     android:textSize="16sp"
-                    tools:text="Integrar de manera exitosa el consumo del JSON general unificado con Retrofit y arquitectura MVVM utilizando corrutinas de Kotlin." />
+                    tools:text="Descripción normal..." />
+
+                <!-- B) PLANTILLA VISUAL 1: HOJA MÉTODO CORNELL (2 Columnas + Resumen) -->
+                <LinearLayout
+                    android:id="@+id/layoutVistaCornell"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:visibility="gone"
+                    android:background="#FFFBEB"
+                    android:padding="12dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+
+                        <!-- Columna Izquierda: Claves y Preguntas -->
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="0.38"
+                            android:orientation="vertical"
+                            android:paddingEnd="8dp">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="🔑 CLAVES"
+                                android:textColor="#B45309"
+                                android:textSize="11sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:id="@+id/tvCornellClaves"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="6dp"
+                                android:textColor="#78350F"
+                                android:textSize="13sp"
+                                android:lineSpacingMultiplier="1.2" />
+                        </LinearLayout>
+
+                        <!-- Línea vertical roja tipo cuaderno -->
+                        <View
+                            android:layout_width="2dp"
+                            android:layout_height="match_parent"
+                            android:background="#FCA5A5" />
+
+                        <!-- Columna Derecha: Notas de Clase -->
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="0.62"
+                            android:orientation="vertical"
+                            android:paddingStart="10dp">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="📝 NOTAS DE CLASE"
+                                android:textColor="#1E40AF"
+                                android:textSize="11sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:id="@+id/tvCornellNotas"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="6dp"
+                                android:textColor="#1E293B"
+                                android:textSize="14sp"
+                                android:lineSpacingMultiplier="1.25" />
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <!-- Línea horizontal separadora -->
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="2dp"
+                        android:layout_marginVertical="12dp"
+                        android:background="#93C5FD" />
+
+                    <!-- Bloque Inferior: Resumen -->
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="💡 RESUMEN DEL TEMA"
+                        android:textColor="#047857"
+                        android:textSize="11sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/tvCornellResumen"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:textColor="#065F46"
+                        android:textSize="14sp"
+                        android:textStyle="italic" />
+                </LinearLayout>
+
+                <!-- C) PLANTILLA VISUAL 2: CHECKLIST INTERACTIVO (Equipo / Examen) -->
+                <LinearLayout
+                    android:id="@+id/layoutVistaChecklist"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:visibility="gone">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:layout_marginBottom="8dp">
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="Progreso de avance"
+                            android:textColor="#475569"
+                            android:textSize="13sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/tvChecklistPorcentaje"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="0%"
+                            android:textColor="#6366F1"
+                            android:textSize="14sp"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+
+                    <ProgressBar
+                        android:id="@+id/pbChecklist"
+                        style="?android:attr/progressBarStyleHorizontal"
+                        android:layout_width="match_parent"
+                        android:layout_height="8dp"
+                        android:layout_marginBottom="12dp"
+                        android:max="100"
+                        android:progress="0"
+                        android:progressTint="#6366F1" />
+
+                    <!-- Contenedor donde se generan los CheckBoxes reales -->
+                    <LinearLayout
+                        android:id="@+id/contenedorCheckboxes"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical" />
+                </LinearLayout>
+
+                <!-- D) PLANTILLA VISUAL 3: FICHA DE LECTURA -->
+                <LinearLayout
+                    android:id="@+id/layoutVistaLectura"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:visibility="gone"
+                    android:background="#F5F3FF"
+                    android:padding="14dp">
+
+                    <TextView
+                        android:id="@+id/tvLecturaAutor"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:textColor="#5B21B6"
+                        android:textSize="14sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/tvLecturaTesis"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:textColor="#1E293B"
+                        android:textSize="14sp" />
+
+                    <TextView
+                        android:id="@+id/tvLecturaArgumentos"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:textColor="#334155"
+                        android:textSize="14sp" />
+
+                    <TextView
+                        android:id="@+id/tvLecturaCita"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:background="#EDE9FE"
+                        android:padding="10dp"
+                        android:textColor="#4C1D95"
+                        android:textSize="13sp"
+                        android:textStyle="italic" />
+                </LinearLayout>
 
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
@@ -184,8 +396,10 @@
             android:id="@+id/btnEliminar"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="40dp"
-            android:text="Eliminar tarea" />
+            android:layout_marginTop="32dp"
+            android:backgroundTint="#EF4444"
+            android:text="Eliminar tarea"
+            android:textColor="#FFFFFF" />
 
     </LinearLayout>
 </androidx.core.widget.NestedScrollView>

@@ -84,8 +84,10 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:padding="20dp">
+            android:padding="20dp"
+            android:paddingBottom="90dp">
 
+            <!-- 1. TAREAS RÁPIDAS PENDIENTES (Intacto) -->
             <LinearLayout
                 android:id="@+id/TextoSuperiorTareass"
                 android:layout_width="match_parent"
@@ -117,9 +119,161 @@
                 android:layout_height="wrap_content"
                 android:nestedScrollingEnabled="false"
                 app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
-                tools:itemCount="3"
+                tools:itemCount="2"
                 tools:listitem="@layout/item_tarea_placeholder_diseno" />
 
+            <!-- 2. NUEVO APARTADO: CUADERNOS Y NOTAS CON PLANTILLA -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:layout_marginTop="24dp"
+                android:layout_marginBottom="10dp">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="📓 Cuadernos y Plantillas de Estudio"
+                    android:textColor="#1E293B"
+                    android:textSize="15sp"
+                    android:fontFamily="sans-serif-condensed-medium"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Toca para crear →"
+                    android:textColor="#6366F1"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <!-- Carrusel de Portadas de Plantillas -->
+            <HorizontalScrollView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:scrollbars="none"
+                android:layout_marginBottom="12dp">
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <!-- Portada 1: Apuntes Cornell -->
+                    <com.google.android.material.card.MaterialCardView
+                        android:id="@+id/cardNuevaCornell"
+                        android:layout_width="145dp"
+                        android:layout_height="105dp"
+                        android:layout_marginEnd="10dp"
+                        app:cardBackgroundColor="#EEF2FF"
+                        app:cardCornerRadius="16dp"
+                        app:strokeColor="#C7D2FE"
+                        app:strokeWidth="1dp">
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:orientation="vertical"
+                            android:padding="12dp"
+                            android:gravity="bottom">
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="📝 GRATIS"
+                                android:textColor="#4F46E5"
+                                android:textSize="10sp"
+                                android:textStyle="bold" />
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="4dp"
+                                android:text="Apuntes\nCornell"
+                                android:textColor="#1E1B4B"
+                                android:textSize="15sp"
+                                android:textStyle="bold" />
+                        </LinearLayout>
+                    </com.google.android.material.card.MaterialCardView>
+
+                    <!-- Portada 2: Hoja Punteada Aesthetic -->
+                    <com.google.android.material.card.MaterialCardView
+                        android:id="@+id/cardNuevaPunteada"
+                        android:layout_width="145dp"
+                        android:layout_height="105dp"
+                        android:layout_marginEnd="10dp"
+                        app:cardBackgroundColor="#FAF3EB"
+                        app:cardCornerRadius="16dp"
+                        app:strokeColor="#E7D3BE"
+                        app:strokeWidth="1dp">
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:orientation="vertical"
+                            android:padding="12dp"
+                            android:gravity="bottom">
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="✨ GRATIS"
+                                android:textColor="#92400E"
+                                android:textSize="10sp"
+                                android:textStyle="bold" />
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="4dp"
+                                android:text="Hoja Punteada\nAesthetic"
+                                android:textColor="#451A03"
+                                android:textSize="15sp"
+                                android:textStyle="bold" />
+                        </LinearLayout>
+                    </com.google.android.material.card.MaterialCardView>
+
+                    <!-- Portada 3: Control Calificaciones / Proyecto (Premium) -->
+                    <com.google.android.material.card.MaterialCardView
+                        android:id="@+id/cardNuevaEvaluacion"
+                        android:layout_width="155dp"
+                        android:layout_height="105dp"
+                        app:cardBackgroundColor="#FDF2F8"
+                        app:cardCornerRadius="16dp"
+                        app:strokeColor="#FBCFE8"
+                        app:strokeWidth="1dp">
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:orientation="vertical"
+                            android:padding="12dp"
+                            android:gravity="bottom">
+                            <TextView
+                                android:id="@+id/tvBadgeEvalPremium"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="🔒 PREMIUM"
+                                android:textColor="#BE185D"
+                                android:textSize="10sp"
+                                android:textStyle="bold" />
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="4dp"
+                                android:text="Control Notas\ny Proyecto"
+                                android:textColor="#500724"
+                                android:textSize="15sp"
+                                android:textStyle="bold" />
+                        </LinearLayout>
+                    </com.google.android.material.card.MaterialCardView>
+                </LinearLayout>
+            </HorizontalScrollView>
+
+            <!-- Contenedor dinámico donde se listan tus notas guardadas con plantilla -->
+            <LinearLayout
+                android:id="@+id/contenedorNotasGuardadas"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical" />
+
+            <!-- 3. COMPLETADAS RECIENTEMENTE (Intacto) -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"

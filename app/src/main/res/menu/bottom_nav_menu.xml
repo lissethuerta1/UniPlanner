@@ -14,6 +14,10 @@
         android:icon="@drawable/notas_ic"
         android:title="Tareas"/>
     <item
+        android:id="@+id/finanzasFragment"
+        android:icon="@android:drawable/ic_menu_agenda"
+        android:title="Finanzas"/>
+    <item
         android:id="@+id/cuentaFragment"
         android:icon="@drawable/cuenta_ic"
         android:title="Cuenta"/>

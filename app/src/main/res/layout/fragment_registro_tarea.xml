@@ -13,7 +13,7 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Registrar Tarea"
+            android:text="Registrar Tarea o Nota"
             android:textSize="24sp"
             android:textStyle="bold"
             android:textColor="@color/black"
@@ -22,10 +22,76 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Asigna un nuevo deber escolar"
+            android:text="Asigna un deber o usa una plantilla universitaria"
             android:textSize="14sp"
             android:textColor="#64748B"
-            android:layout_marginBottom="24dp"/>
+            android:layout_marginBottom="16dp"/>
+
+        <!-- Selector de Plantillas Universitarias (Freemium) -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Plantillas rápidas:"
+            android:textStyle="bold"
+            android:textSize="13sp"
+            android:textColor="#6366F1"
+            android:layout_marginBottom="8dp"/>
+
+        <HorizontalScrollView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:scrollbars="none"
+            android:layout_marginBottom="20dp">
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/btnTplCornell"
+                    style="?android:attr/buttonBarButtonStyle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="40dp"
+                    android:layout_marginEnd="8dp"
+                    android:backgroundTint="#EEF2FF"
+                    android:text="📝 Apuntes Cornell"
+                    android:textColor="#4F46E5"
+                    android:textSize="12sp" />
+
+                <Button
+                    android:id="@+id/btnTplLectura"
+                    style="?android:attr/buttonBarButtonStyle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="40dp"
+                    android:layout_marginEnd="8dp"
+                    android:backgroundTint="#EEF2FF"
+                    android:text="📚 Control Lectura"
+                    android:textColor="#4F46E5"
+                    android:textSize="12sp" />
+
+                <Button
+                    android:id="@+id/btnTplEquipo"
+                    style="?android:attr/buttonBarButtonStyle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="40dp"
+                    android:layout_marginEnd="8dp"
+                    android:backgroundTint="#FEF3C7"
+                    android:text="🔒 Proyecto Equipo"
+                    android:textColor="#B45309"
+                    android:textSize="12sp" />
+
+                <Button
+                    android:id="@+id/btnTplExamen"
+                    style="?android:attr/buttonBarButtonStyle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="40dp"
+                    android:backgroundTint="#FEF3C7"
+                    android:text="🔒 Guía Examen"
+                    android:textColor="#B45309"
+                    android:textSize="12sp" />
+            </LinearLayout>
+        </HorizontalScrollView>
 
         <TextView
             android:layout_width="wrap_content"
@@ -72,7 +138,7 @@
             android:id="@+id/etRegFecha"
             android:layout_width="match_parent"
             android:layout_height="48dp"
-            android:hint="Ej. 2026-06-15"
+            android:hint="Ej. 2026-12-10"
             android:background="@android:drawable/editbox_background"
             android:paddingHorizontal="12dp"
             android:inputType="date"
@@ -81,15 +147,15 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Detalles o anotaciones"
+            android:text="Detalles, estructura o anotaciones"
             android:textStyle="bold"
             android:textColor="#475569"
             android:layout_marginBottom="6dp"/>
         <EditText
             android:id="@+id/etRegDescripcion"
             android:layout_width="match_parent"
-            android:layout_height="80dp"
-            android:hint="Escribe aquí las especificaciones..."
+            android:layout_height="130dp"
+            android:hint="Escribe aquí las especificaciones o elige una plantilla arriba..."
             android:background="@android:drawable/editbox_background"
             android:padding="12dp"
             android:gravity="top"

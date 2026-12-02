@@ -1,0 +1,332 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F8FAFC"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <!-- Encabezado tipo portada de cuaderno -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/cardHeaderPlantilla"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:cardBackgroundColor="#A7B6F1"
+            app:cardCornerRadius="18dp"
+            app:strokeWidth="0dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="18dp">
+
+                <TextView
+                    android:id="@+id/tvBadgeTipoPlantilla"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="APUNTES DE CORNELL"
+                    android:textColor="#1E293B"
+                    android:textSize="11sp"
+                    android:textStyle="bold"
+                    android:letterSpacing="0.08" />
+
+                <EditText
+                    android:id="@+id/etPlantillaTitulo"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:background="@android:color/transparent"
+                    android:hint="Escribe el título o tema aquí..."
+                    android:textColor="#0F172A"
+                    android:textColorHint="#475569"
+                    android:textSize="22sp"
+                    android:textStyle="bold"
+                    android:inputType="textCapSentences" />
+
+                <EditText
+                    android:id="@+id/etPlantillaMateria"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:background="@android:color/transparent"
+                    android:hint="Materia (Ej. Base de Datos)"
+                    android:textColor="#334155"
+                    android:textColorHint="#475569"
+                    android:textSize="14sp"
+                    android:inputType="textCapWords" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- ======================================================= -->
+        <!-- FORMATO 1: APUNTES CORNELL (Asunto + 2 Columnas + Resumen) -->
+        <!-- ======================================================= -->
+        <LinearLayout
+            android:id="@+id/contenedorCornell"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:layout_marginTop="16dp"
+            android:visibility="gone">
+
+            <!-- Recuadro ASUNTO -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:background="@drawable/bg_hoja_punteada"
+                android:padding="14dp"
+                android:layout_marginBottom="12dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="ASUNTO / OBJETIVO DE CLASE"
+                    android:textColor="#4F46E5"
+                    android:textSize="11sp"
+                    android:textStyle="bold" />
+
+                <EditText
+                    android:id="@+id/etCornellAsunto"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:background="@android:color/transparent"
+                    android:hint="Escribe el asunto principal..."
+                    android:textSize="14sp"
+                    android:minLines="2"
+                    android:gravity="top"
+                    android:inputType="textMultiLine|textCapSentences" />
+            </LinearLayout>
+
+            <!-- Dos Columnas: PUNTOS CLAVE (Izquierda) y DETALLES (Derecha) -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:baselineAligned="false"
+                android:layout_marginBottom="12dp">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="0.4"
+                    android:layout_marginEnd="6dp"
+                    android:orientation="vertical"
+                    android:background="@drawable/bg_hoja_punteada"
+                    android:padding="12dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="PUNTOS CLAVE"
+                        android:textColor="#D97706"
+                        android:textSize="11sp"
+                        android:textStyle="bold" />
+
+                    <EditText
+                        android:id="@+id/etCornellClaves"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:background="@android:color/transparent"
+                        android:hint="• Conceptos\n• Dudas\n• Fórmulas"
+                        android:textSize="13sp"
+                        android:minLines="8"
+                        android:gravity="top"
+                        android:inputType="textMultiLine|textCapSentences" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="0.6"
+                    android:layout_marginStart="6dp"
+                    android:orientation="vertical"
+                    android:background="@drawable/bg_hoja_punteada"
+                    android:padding="12dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="DETALLES Y APUNTES"
+                        android:textColor="#2563EB"
+                        android:textSize="11sp"
+                        android:textStyle="bold" />
+
+                    <EditText
+                        android:id="@+id/etCornellDetalles"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:background="@android:color/transparent"
+                        android:hint="Desarrolla aquí las explicaciones, ejemplos y diagramas de la clase..."
+                        android:textSize="14sp"
+                        android:minLines="8"
+                        android:gravity="top"
+                        android:inputType="textMultiLine|textCapSentences" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- Recuadro RESUMEN -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:background="@drawable/bg_hoja_punteada"
+                android:padding="14dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="RESUMEN FINAL"
+                    android:textColor="#059669"
+                    android:textSize="11sp"
+                    android:textStyle="bold" />
+
+                <EditText
+                    android:id="@+id/etCornellResumen"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:background="@android:color/transparent"
+                    android:hint="Sintetiza en tus propias palabras lo que aprendiste..."
+                    android:textSize="14sp"
+                    android:minLines="3"
+                    android:gravity="top"
+                    android:inputType="textMultiLine|textCapSentences" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- ======================================================= -->
+        <!-- FORMATO 2: HOJA PUNTEADA AESTHETIC (Libreta Libre)       -->
+        <!-- ======================================================= -->
+        <LinearLayout
+            android:id="@+id/contenedorPunteada"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:layout_marginTop="16dp"
+            android:background="@drawable/bg_hoja_punteada"
+            android:padding="18dp"
+            android:visibility="gone">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
+                android:text="N O T A S"
+                android:textColor="#78350F"
+                android:textSize="16sp"
+                android:letterSpacing="0.2"
+                android:textStyle="bold"
+                android:layout_marginBottom="12dp" />
+
+            <EditText
+                android:id="@+id/etPunteadaCuerpo"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@android:color/transparent"
+                android:hint="Toca aquí para escribir tus apuntes libres, ideas o resumen de lectura..."
+                android:textColor="#1E293B"
+                android:textSize="15sp"
+                android:lineSpacingMultiplier="1.4"
+                android:minLines="12"
+                android:gravity="top"
+                android:inputType="textMultiLine|textCapSentences" />
+        </LinearLayout>
+
+        <!-- ======================================================= -->
+        <!-- FORMATO 3: CONTROL DE EVALUACIÓN / PROYECTO (Premium)   -->
+        <!-- ======================================================= -->
+        <LinearLayout
+            android:id="@+id/contenedorEvaluacion"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:layout_marginTop="16dp"
+            android:background="@drawable/bg_hoja_punteada"
+            android:padding="16dp"
+            android:visibility="gone">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="DATOS DEL CURSO / EQUIPO"
+                android:textColor="#BE185D"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+
+            <EditText
+                android:id="@+id/etEvalProfesor"
+                android:layout_width="match_parent"
+                android:layout_height="44dp"
+                android:layout_marginTop="6dp"
+                android:hint="Profesor / Líder de equipo:"
+                android:textSize="14sp"
+                android:inputType="textPersonName" />
+
+            <EditText
+                android:id="@+id/etEvalRubros"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:background="@android:color/transparent"
+                android:hint="Desglose de calificaciones / entregables:\n• Parcial 1: \n• Parcial 2: \n• Proyecto Final: \n• Asistencias / Participación: "
+                android:textSize="14sp"
+                android:lineSpacingMultiplier="1.35"
+                android:minLines="6"
+                android:gravity="top"
+                android:inputType="textMultiLine|textCapSentences" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="OBSERVACIONES Y PROMEDIO META"
+                android:textColor="#4F46E5"
+                android:textSize="11sp"
+                android:textStyle="bold" />
+
+            <EditText
+                android:id="@+id/etEvalObservaciones"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:background="@android:color/transparent"
+                android:hint="Anota fechas de exámenes o acuerdos del equipo..."
+                android:textSize="14sp"
+                android:minLines="3"
+                android:gravity="top"
+                android:inputType="textMultiLine|textCapSentences" />
+        </LinearLayout>
+
+        <!-- Botones de Guardar y Eliminar -->
+        <Button
+            android:id="@+id/btnGuardarPlantilla"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:layout_marginTop="24dp"
+            android:backgroundTint="#6366F1"
+            android:text="Guardar Nota en mi Cuaderno"
+            android:textColor="#FFFFFF"
+            android:textStyle="bold" />
+
+        <Button
+            android:id="@+id/btnEliminarPlantilla"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginTop="8dp"
+            android:backgroundTint="#EF4444"
+            android:text="Eliminar Nota"
+            android:textColor="#FFFFFF"
+            android:visibility="gone" />
+
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>
